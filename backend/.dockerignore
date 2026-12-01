@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+!.env.example
+target/
+data/
+uploads/
+*.pem
+*.key
+*.p12
+*.jks

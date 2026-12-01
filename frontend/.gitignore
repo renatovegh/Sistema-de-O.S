@@ -7,3 +7,4 @@
 *.key
 *.p12
 *.jks
+/.tsupgrader/

@@ -35,9 +35,9 @@ O administrador inicial só é criado quando ambas as variáveis `BOOTSTRAP_ADMI
 
 ## Deploy do backend (Render/Railway)
 
-1. Configure o serviço para executar a pasta `backend` com Java 21. Build: `mvn -B clean package -DskipTests`; start: `java -jar target/osmanager-0.0.1-SNAPSHOT.jar`.
+1. Para Render/Railway com Docker, defina `backend` como Root Directory: o [Dockerfile](backend/Dockerfile) compila e testa com Java 21 e executa a aplicação como usuário não-root no perfil `prod`. Sem Docker, use Java 21; build: `mvn -B package`; start: `java -jar target/osmanager-0.0.1-SNAPSHOT.jar`.
 2. Defina `SPRING_PROFILES_ACTIVE=prod`. O perfil de produção exige `DB_URL`, `DB_USER`, `DB_PASS` e `JWT_SECRET`; `PORT` é injetada pela plataforma (fallback local: `8080`). A conexão PostgreSQL deve usar as opções TLS exigidas pelo provedor.
-3. Configure `UPLOAD_DIR` para um volume persistente montado pelo provedor (por exemplo, `/var/data/evidencias`) ou adote armazenamento de objetos. `./uploads/evidencias` é conveniente localmente, mas os discos de containers comuns são efêmeros: arquivos podem desaparecer em redeploy e não são compartilhados entre instâncias.
+3. Configure `UPLOAD_DIR` para um volume persistente gravável pelo usuário `app` montado pelo provedor (por exemplo, `/var/data/evidencias`) ou adote armazenamento de objetos. `./uploads/evidencias` é conveniente localmente, mas os discos de containers comuns são efêmeros: arquivos podem desaparecer em redeploy e não são compartilhados entre instâncias.
 4. Configure `CORS_ALLOWED_ORIGINS` com a origem exata da SPA de produção, sem caminho ou barra final, por exemplo `https://seu-projeto.vercel.app`. A API já inclui localhost:5173, localhost:3000 e o padrão `https://*.vercel.app` para previews.
 5. Gere `JWT_SECRET` aleatório com pelo menos 32 bytes e defina-o somente nos secrets do provedor. Para iniciar o administrador, defina `BOOTSTRAP_ADMIN_EMAIL` e `BOOTSTRAP_ADMIN_PASSWORD` juntos. Google Calendar é opcional; configure as três variáveis `GOOGLE_*` se for habilitá-lo.
 
