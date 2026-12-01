@@ -8,7 +8,7 @@ RUN mvn -B package
 FROM eclipse-temurin:21-jre
 
 WORKDIR /app
-RUN addgroup -S app && adduser -S -G app app
+RUN groupadd --system app && useradd --system --gid app --create-home app
 COPY --from=build --chown=app:app /workspace/target/osmanager-0.0.1-SNAPSHOT.jar /app/app.jar
 
 USER app
