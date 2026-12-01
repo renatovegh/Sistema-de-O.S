@@ -1,0 +1,28 @@
+# Java / Maven
+backend/target/
+backend/data/
+backend/uploads/
+*.class
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*service-account*.json
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
